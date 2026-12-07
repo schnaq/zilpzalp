@@ -177,5 +177,5 @@ jobs:
       # there is no output to interpolate back into a later `run:`.
       - name: Deploy to Vercel
         run: |
-          url=$(mise x -- bun x vercel@$VERCEL_CLI_VERSION deploy --prebuilt --prod --token=$VERCEL_TOKEN)
+          url=$(mise x -- bun x vercel@$VERCEL_CLI_VERSION deploy --prebuilt --archive=tgz --prod --token=$VERCEL_TOKEN)
           echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
