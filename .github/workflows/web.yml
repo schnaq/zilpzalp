@@ -51,7 +51,7 @@ jobs:
       # pinned. `install_args: bun` keeps this job from also fetching the Swift
       # and Python tooling, none of which exists for this runner.
       - name: Install bun through mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           install_args: bun
 
