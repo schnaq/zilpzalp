@@ -16,7 +16,10 @@ xcodegen    = "2.46.0" # generates apps/ZilpZalp/ZilpZalp.xcodeproj from project
 
 # Xcode cannot be installed through mise and at the same time provides the
 # Swift compiler that xcodebuild builds with. So Xcode is not installed but
-# verified — see the `xcode-version` task.
+# verified — see the `xcode-version` task. Only the major version is pinned:
+# the runner's Xcode updates itself through the App Store, and twice a minor
+# update (27.0 → 27.2, then 27.2 → 27.3) turned every run red without
+# anything in the repository having changed.
 #
 # On the language version: the spec says "Swift 6.2". Xcode 27.2 ships swiftc
 # 6.4. "Swift 6.2" therefore reads as the language and tools version
@@ -455,7 +458,9 @@ hide = true
 run = '''
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
-expected="27.2"
+# The major version only, see the comment at the top. Moving to Xcode 28 is a
+# deliberate change of this line, and the minor version in use is printed below.
+expected="27"
 remedy="Remedy: install Xcode $expected and activate it with 'sudo xcode-select -s /path/to/Xcode.app' or DEVELOPER_DIR."
 
 # Catches both cases: xcodebuild missing entirely, or the active developer
@@ -470,13 +475,13 @@ fi
 found="$(printf '%s\n' "$output" | head -1 | cut -d' ' -f2)"
 build="$(printf '%s\n' "$output" | tail -1 | cut -d' ' -f3)"
 
-if [ "$found" != "$expected" ]; then
+if [ "${found%%.*}" != "$expected" ]; then
   echo "::error::Xcode $expected expected, active is $found (from $(xcode-select -p))."
   echo "$remedy"
   exit 1
 fi
 
-echo "Xcode $found (build $build) — matches"
+echo "Xcode $found (build $build) — matches Xcode $expected"
 echo "  swiftc per Xcode:      $(xcrun swift --version 2>&1 | head -1)"
 echo "  swift on the path:     $(command -v swift) — $(swift --version 2>&1 | head -1)"
 '''

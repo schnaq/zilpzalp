@@ -31,8 +31,11 @@ env:
   # holds to that.
   NEXT_TELEMETRY_DISABLED: '1'
   # Pinned exactly, the same way mise.toml pins bun: `bun x vercel@latest`
-  # would let the CLI drift out from under the workflow unnoticed.
-  VERCEL_CLI_VERSION: '59.15.1'
+  # would let the CLI drift out from under the workflow unnoticed. The CLI
+  # validates the project's Node.js version against the list it was built
+  # with, so it has to know the major apps/web/package.json asks for: 59.x
+  # rejected 26.x as "invalid or discontinued".
+  VERCEL_CLI_VERSION: '69.8.0'
 
 jobs:
   check:
